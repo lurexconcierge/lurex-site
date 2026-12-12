@@ -131,6 +131,7 @@ section{padding-block:84px}
 .filters button{background:none;border:1px solid var(--line);color:var(--mute);border-radius:2px;padding:9px 14px;font:400 13px/1 var(--f-body);letter-spacing:.06em;cursor:pointer}
 .filters button[aria-pressed="true"]{border-color:var(--gold);color:var(--ink);background:var(--gold)}
 .cal{border-top:1px solid var(--line)}
+.cal-more{margin-top:24px;cursor:pointer}
 .month{display:grid;grid-template-columns:150px 1fr;gap:20px;padding-block:22px;border-bottom:1px solid var(--line)}
 @media (max-width:640px){.month{grid-template-columns:1fr;gap:10px}}
 .m-name{font:500 28px/1 var(--f-display);display:flex;flex-direction:column;gap:8px}
@@ -201,8 +202,9 @@ section{padding-block:84px}
 .qbtn svg{width:26px;height:26px}
 .qbtn b{font:500 22px/1.1 var(--f-display)}
 .qbtn small{font-size:13px;color:var(--mute);word-break:break-word}
-.qbtn.main{background:var(--wa);border-color:var(--wa);color:#fff}
-.qbtn.main small{color:rgba(255,255,255,.85)}
+.qbtn.main{background:var(--deep);border-color:var(--acc-line);color:var(--ivory)}
+.qbtn.main:hover{border-color:var(--gold)}
+.qbtn.main small{color:var(--gold)}
 
 /* faq */
 .faq{border-top:1px solid var(--line);max-width:880px}
@@ -311,15 +313,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
 
       <div class="now">
         <p>
-          <span data-l="ru"><strong>Сейчас, в ноябре,</strong> бронируют столы в Куршевеле на Новый год и места на Неделю Высокой моды в январе. Хотите попасть? Напишите, помогу.</span>
-          <span data-l="en"><strong>Right now, in November,</strong> clients are booking Courchevel tables for New Year and seats for January Haute Couture week. Want in? Message me.</span>
+          <span data-l="ru" id="now-ru"><strong>Сейчас</strong> бронируют ближайшие события сезона. Хотите попасть? Напишите, помогу.</span>
+          <span data-l="en" id="now-en"><strong>Right now</strong> clients are booking the season's upcoming events. Want in? Message me.</span>
         </p>
         <a class="btn btn-solid" href="#contact"><span data-l="ru">Забронировать</span><span data-l="en">Book now</span></a>
       </div>
 
-      <div class="sub-h"><span data-l="ru">Весь год списком</span><span data-l="en">The full year</span></div>
+      <div class="sub-h"><span data-l="ru">Ближайшие месяцы</span><span data-l="en">The months ahead</span></div>
       <div class="filters" id="filters" role="group" aria-label="Filter"></div>
       <div class="cal" id="cal"></div>
+      <button type="button" class="btn btn-ghost cal-more" id="cal-more"></button>
     </div>
   </section>
 
@@ -496,7 +499,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
     var v=function(id){return document.getElementById(id).value.trim()};
     var lines=[E?"Hello! Request from the LUREX Group Concierge website:":"Здравствуйте! Запрос с сайта LUREX Group Concierge:",(E?"Service: ":"Услуга: ")+SVC[svc][i]];
     if(v("bk-where"))lines.push((E?"Where: ":"Где: ")+v("bk-where"));
-    if(v("bk-date"))lines.push((E?"Date: ":"Дата: ")+v("bk-date"));
+    if(v("bk-date"))lines.push((E?"Date: ":"Дата: ")+v("bk-date").split("-").reverse().join("."));
     if(v("bk-guests"))lines.push((E?"Guests: ":"Гостей: ")+v("bk-guests"));
     if(v("bk-name"))lines.push((E?"Name: ":"Имя: ")+v("bk-name"));
     if(v("bk-notes"))lines.push((E?"Wishes: ":"Пожелания: ")+v("bk-notes"));
@@ -566,7 +569,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
     {m:11,s:20,c:"season",ru:"Новый год",en:"New Year",p:"Courchevel · St. Barths · Dubai",dr:"≈ 20 декабря – 5 января",de:"≈ Dec 20 – Jan 5",nr:"Бронировать с сентября–октября",ne:"Book from September–October"}
   ];
 
-  var root=document.documentElement, cur="all", sel=new Date().getMonth(), nowM=sel;
+  var root=document.documentElement, cur="all", sel=new Date().getMonth(), nowM=sel, showAll=false;
+  var IN={ru:["январе","феврале","марте","апреле","мае","июне","июле","августе","сентябре","октябре","ноябре","декабре"],en:["January","February","March","April","May","June","July","August","September","October","November","December"]};
   function lang(){return root.getAttribute("data-lang")==="en"?"en":"ru"}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
   function byMonth(m){return EV.filter(function(e){return e.m===m}).sort(function(a,b){return a.s-b.s})}
@@ -599,7 +603,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
   }
   function renderCal(){
     var L=lang(), h="";
-    for(var m=0;m<12;m++){
+    for(var k=0;k<(showAll?12:3);k++){
+      var m=(nowM+k)%12;
       var list=byMonth(m).filter(function(e){return cur==="all"||e.c===cur});
       if(!list.length) continue;
       h+='<div class="month"><div class="m-name">'+MONTHS[L][m]+(m===nowM?'<span class="m-now">'+(L==="en"?"Now":"Сейчас")+'</span>':'')+'</div><div class="ev-list">';
@@ -609,8 +614,17 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
       h+='</div></div>';
     }
     document.getElementById("cal").innerHTML=h;
+    document.getElementById("cal-more").textContent=showAll?(L==="en"?"Show less":"Свернуть"):(L==="en"?"Show the full year":"Показать весь год");
   }
-  function renderAll(){renderPicker();renderPanel();renderFilters();renderCal()}
+  function renderNow(){
+    var up=[];
+    for(var k=1;k<=2&&up.length<3;k++) byMonth((nowM+k)%12).forEach(function(e){if(up.length<3)up.push(e)});
+    function names(L){return up.map(function(e){return esc(e[L])}).join(", ")}
+    document.getElementById("now-ru").innerHTML="<strong>Сейчас, в "+IN.ru[nowM]+",</strong> бронируют: "+names("ru")+". Хотите попасть? Напишите, помогу.";
+    document.getElementById("now-en").innerHTML="<strong>Right now, in "+IN.en[nowM]+",</strong> clients are booking: "+names("en")+". Want in? Message me.";
+  }
+  function renderAll(){renderPicker();renderPanel();renderFilters();renderCal();renderNow()}
+  document.getElementById("cal-more").addEventListener("click",function(){showAll=!showAll;renderCal();if(!showAll)document.getElementById("filters").scrollIntoView({block:"start"})});
 
   function setLang(l){
     root.setAttribute("data-lang",l); root.setAttribute("lang",l);
@@ -643,6 +657,81 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
       try{navigator.clipboard.writeText(t).then(done,fallback)}catch(e){fallback()}
     });
   });
+})();
+</script>
+
+<!-- LUREX private request assistant -->
+<style>
+.wa-fab{display:none!important}
+.lx-fab{position:fixed;z-index:40;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:12px;background:var(--deep);color:var(--ivory);border:1px solid var(--acc-line);border-radius:2px;padding:12px 20px 12px 12px;min-height:52px;box-shadow:0 14px 40px rgba(0,0,0,.55);cursor:pointer;font:500 12px/1 var(--f-body);letter-spacing:.18em;text-transform:uppercase;transition:transform .25s,border-color .25s}
+.lx-fab:hover{transform:translateY(-2px);border-color:var(--gold)}
+.lx-fab i{width:28px;height:28px;border:1px solid var(--gold);display:grid;place-items:center;font:600 16px/1 var(--f-display);font-style:normal;color:var(--gold);letter-spacing:0}
+.lx-fab.hide{display:none}
+.lx-p{position:fixed;z-index:41;right:calc(12px + env(safe-area-inset-right,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));width:min(400px,calc(100vw - 24px));max-height:min(640px,calc(100dvh - 24px));display:none;flex-direction:column;background:var(--ink);border:1px solid var(--acc-line);box-shadow:0 24px 70px rgba(0,0,0,.7);color:var(--ivory);font:300 15px/1.5 var(--f-body)}
+.lx-p.open{display:flex;animation:lxup .3s ease}
+@keyframes lxup{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.lx-h{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;background:linear-gradient(135deg,var(--deep),var(--wine));border-bottom:1px solid var(--line)}
+.lx-h b{display:block;font:600 18px/1 var(--f-display);letter-spacing:.3em}
+.lx-h small{display:block;margin-top:6px;font:italic 500 16px/1 var(--f-display);color:var(--gold)}
+.lx-x{background:none;border:0;color:var(--ivory);font-size:26px;width:44px;height:44px;cursor:pointer}
+.lx-bar{height:2px;background:var(--line)}.lx-bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .35s}
+.lx-b{padding:18px;overflow-y:auto;flex:1}
+.lx-q{font:500 26px/1.1 var(--f-display);margin:0 0 4px}
+.lx-hint{color:var(--mute);font-size:14px;margin:0 0 14px}
+.lx-o{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.lx-o button{text-align:left;background:none;border:1px solid var(--line);color:var(--ivory);padding:11px 12px;min-height:54px;font:400 14px/1.3 var(--f-body);cursor:pointer;transition:border-color .2s,background .2s}
+.lx-o button:hover,.lx-o button.sel{border-color:var(--gold);background:var(--wine)}
+.lx-o button span{display:block;font:italic 500 15px/1.2 var(--f-display);color:var(--gold)}
+.lx-f{display:block;margin-bottom:12px}
+.lx-f span{display:block;font:500 11px/1 var(--f-body);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:7px}
+.lx-f input,.lx-f textarea{width:100%;background:rgba(0,0,0,.25);border:1px solid var(--line);color:var(--ivory);font:16px var(--f-body);padding:11px 12px;border-radius:0}
+.lx-f input:focus,.lx-f textarea:focus{outline:1px solid var(--gold);border-color:var(--gold)}
+.lx-ft{display:flex;gap:8px;padding:14px 18px 16px;border-top:1px solid var(--line)}
+.lx-ft button,.lx-ft a{min-height:48px;display:flex;align-items:center;justify-content:center;font:500 12px/1 var(--f-body);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;cursor:pointer}
+.lx-bk{background:none;border:1px solid var(--line);color:var(--mute);padding:0 16px}
+.lx-nx{flex:1;background:var(--ivory);color:var(--ink);border:1px solid var(--ivory)}
+.lx-nx:disabled{opacity:.35;cursor:default}
+.lx-msg{border:1px solid var(--line);background:rgba(0,0,0,.25);padding:14px;font-size:14px;white-space:pre-wrap}
+.lx-sm{font-size:13px;color:var(--mute);margin-top:10px}
+</style>
+<button class="lx-fab" id="lx-fab" type="button"><i>L</i><span id="lx-fl">Private request</span></button>
+<div class="lx-p" id="lx-p" role="dialog" aria-label="LUREX Group Concierge">
+  <div class="lx-h"><div><b>LUREX</b><small id="lx-sub"></small></div><button class="lx-x" id="lx-x" type="button" aria-label="Close">×</button></div>
+  <div class="lx-bar"><i id="lx-pr"></i></div>
+  <div class="lx-b" id="lx-b"></div>
+  <div class="lx-ft" id="lx-ft"></div>
+</div>
+<script>
+(function(){
+var T={
+ru:{sub:"ваш личный консьерж",q1:"Чем могу помочь?",h1:"Выберите, что нужно",q2:"Где и когда?",h2:"Можно примерно",city:"Город / место",dates:"Даты",guests:"Гостей",q3:"Ориентир по бюджету",h3:"Чтобы сразу предложить лучший вариант",q4:"Как к вам обращаться?",h4:"Ответ придёт в WhatsApp",name:"Имя",wish:"Пожелания",q5:"Запрос готов",h5:"Откроется WhatsApp с этим сообщением",next:"Далее",back:"Назад",send:"Отправить в WhatsApp",priv:"Конфиденциально. Запрос видит только консьерж.",hello:"Здравствуйте, Ксения!",lS:"Услуга",lP:"Место",lD:"Даты",lG:"Гостей",lB:"Бюджет",lW:"Пожелания",lN:"Имя",cityPh:"Куршевель, Париж, Абу-Даби",wishPh:"Шале ski-in, столик на 31.12",
+s:[["Часы и сумки","Birkin, Kelly, Patek, AP"],["Куршевель","шале, Новый год, столы"],["Formula 1","Abu Dhabi, Monaco"],["Джет / яхта","перелёт, чартер"],["Рестораны и клубы","лучшие столы"],["Отели и виллы","Европа, ОАЭ, UK"],["Водитель","трансфер, шофёр 24/7"],["Другое","любой запрос"]],
+b:["до €10 000","€10 000 – 50 000","€50 000 – 150 000","от €150 000","Обсудим лично"]},
+en:{sub:"your personal concierge",q1:"How may I help?",h1:"Choose what you need",q2:"Where and when?",h2:"Approximate is fine",city:"City / place",dates:"Dates",guests:"Guests",q3:"Budget guide",h3:"So we can offer the best option at once",q4:"Your name",h4:"The reply comes via WhatsApp",name:"Name",wish:"Wishes",q5:"Your request is ready",h5:"WhatsApp opens with this message",next:"Next",back:"Back",send:"Send via WhatsApp",priv:"Private. Only your concierge sees it.",hello:"Hello Ksenia,",lS:"Service",lP:"Place",lD:"Dates",lG:"Guests",lB:"Budget",lW:"Wishes",lN:"Name",cityPh:"Courchevel, Paris, Abu Dhabi",wishPh:"Ski-in chalet, NYE table",
+s:[["Watches & bags","Birkin, Kelly, Patek, AP"],["Courchevel","chalets, New Year, tables"],["Formula 1","Abu Dhabi, Monaco"],["Jet / yacht","flights, charter"],["Dining & clubs","the best tables"],["Hotels & villas","Europe, UAE, UK"],["Chauffeur","transfers, 24/7"],["Other","any request"]],
+b:["up to €10,000","€10,000 – 50,000","€50,000 – 150,000","€150,000+","Discuss privately"]}};
+var WA="971551976655",step=0,d={s:null,city:"",dates:"",guests:"",b:null,name:"",wish:""};
+function $(i){return document.getElementById(i)}
+function L(){return document.documentElement.getAttribute("data-lang")==="en"?"en":"ru"}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function msg(){var t=T[L()],a=[t.hello,"",t.lS+": "+t.s[d.s][0]];if(d.city)a.push(t.lP+": "+d.city);if(d.dates)a.push(t.lD+": "+d.dates);if(d.guests)a.push(t.lG+": "+d.guests);a.push(t.lB+": "+t.b[d.b]);if(d.wish)a.push(t.lW+": "+d.wish);a.push("",t.lN+": "+d.name);return a.join("\n")}
+function ok(){return step===0?d.s!==null:step===2?d.b!==null:step===3?d.name.trim().length>1:true}
+function render(){var t=T[L()],b=$("lx-b"),h="";$("lx-sub").textContent=t.sub;$("lx-pr").style.width=((step+1)*20)+"%";
+if(step===0)h='<p class="lx-q">'+t.q1+'</p><p class="lx-hint">'+t.h1+'</p><div class="lx-o">'+t.s.map(function(o,i){return'<button type="button" class="'+(d.s===i?"sel":"")+'" data-s="'+i+'">'+o[0]+'<span>'+o[1]+'</span></button>'}).join("")+'</div>';
+if(step===1)h='<p class="lx-q">'+t.q2+'</p><p class="lx-hint">'+t.h2+'</p><label class="lx-f"><span>'+t.city+'</span><input id="city" value="'+esc(d.city)+'" placeholder="'+t.cityPh+'"></label><label class="lx-f"><span>'+t.dates+'</span><input id="dates" value="'+esc(d.dates)+'" placeholder="28.12 – 05.01"></label><label class="lx-f"><span>'+t.guests+'</span><input id="guests" inputmode="numeric" value="'+esc(d.guests)+'" placeholder="2"></label>';
+if(step===2)h='<p class="lx-q">'+t.q3+'</p><p class="lx-hint">'+t.h3+'</p><div class="lx-o">'+t.b.map(function(o,i){return'<button type="button" class="'+(d.b===i?"sel":"")+'" data-b="'+i+'">'+o+'</button>'}).join("")+'</div>';
+if(step===3)h='<p class="lx-q">'+t.q4+'</p><p class="lx-hint">'+t.h4+'</p><label class="lx-f"><span>'+t.name+'</span><input id="name" autocomplete="name" value="'+esc(d.name)+'"></label><label class="lx-f"><span>'+t.wish+'</span><textarea id="wish" rows="3" placeholder="'+t.wishPh+'">'+esc(d.wish)+'</textarea></label>';
+if(step===4)h='<p class="lx-q">'+t.q5+'</p><p class="lx-hint">'+t.h5+'</p><div class="lx-msg">'+esc(msg())+'</div><p class="lx-sm">'+t.priv+'</p>';
+b.innerHTML=h;
+$("lx-ft").innerHTML=(step>0?'<button type="button" class="lx-bk" id="lx-bk">'+t.back+'</button>':'')+(step<4?'<button type="button" class="lx-nx" id="lx-nx"'+(ok()?'':' disabled')+'>'+t.next+'</button>':'<a class="lx-nx" target="_blank" rel="noopener" href="https://wa.me/'+WA+'?text='+encodeURIComponent(msg())+'">'+t.send+'</a>');
+b.querySelectorAll("[data-s]").forEach(function(e){e.onclick=function(){d.s=+e.dataset.s;step=1;render()}});
+b.querySelectorAll("[data-b]").forEach(function(e){e.onclick=function(){d.b=+e.dataset.b;step=3;render()}});
+b.querySelectorAll("input,textarea").forEach(function(e){e.oninput=function(){d[e.id]=e.value;var n=$("lx-nx");if(n)n.disabled=!ok()}});
+if($("lx-bk"))$("lx-bk").onclick=function(){step--;render()};
+if($("lx-nx")&&step<4)$("lx-nx").onclick=function(){if(ok()){step++;render()}}}
+$("lx-fab").onclick=function(){$("lx-p").classList.add("open");$("lx-fab").classList.add("hide");render()};
+$("lx-x").onclick=function(){$("lx-p").classList.remove("open");$("lx-fab").classList.remove("hide")};
+new MutationObserver(function(){if($("lx-p").classList.contains("open"))render()}).observe(document.documentElement,{attributes:true,attributeFilter:["data-lang"]});
 })();
 </script>
 
