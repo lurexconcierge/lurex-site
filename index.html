@@ -535,43 +535,44 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
   var SHORT={ru:["Янв","Фев","Мар","Апр","Май","Июн","Июл","Авг","Сен","Окт","Ноя","Дек"],en:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]};
   // m: month (0-based), s: sort day, dr/de: approximate dates, nr/ne: note
   var EV=[
-    {m:0,s:1,c:"season",ru:"Горнолыжный сезон",en:"Ski season",p:"Courchevel · St. Moritz · Gstaad",dr:"декабрь – апрель",de:"Dec – Apr",nr:"Пик на праздники и в феврале",ne:"Peak over the holidays and in February"},
-    {m:0,s:16,c:"fashion",ru:"Мужская неделя моды",en:"Men's Fashion Week",p:"Milan · Paris",dr:"≈ 16–25 января",de:"≈ Jan 16–25",nr:"Показы мужских коллекций",ne:"Menswear collections"},
-    {m:0,s:25,c:"fashion",ru:"Неделя Высокой моды (Haute Couture)",en:"Haute Couture Week",p:"Paris",dr:"≈ 25–29 января",de:"≈ Jan 25–29",nr:"Chanel, Dior, Schiaparelli. Места для клиентов домов",ne:"Chanel, Dior, Schiaparelli. Seats for house clients"},
-    {m:1,s:10,c:"fashion",ru:"Неделя моды",en:"Fashion Week",p:"New York · London · Milan",dr:"≈ 10 февраля – 2 марта",de:"≈ Feb 10 – Mar 2",nr:"Женские коллекции осень-зима",ne:"Women's autumn-winter collections"},
-    {m:1,s:25,c:"art",ru:"Frieze Los Angeles",en:"Frieze Los Angeles",p:"Los Angeles",dr:"≈ конец февраля",de:"≈ late February",nr:"Ярмарка современного искусства",ne:"Contemporary art fair"},
-    {m:2,s:2,c:"fashion",ru:"Неделя моды",en:"Fashion Week",p:"Paris",dr:"≈ 2–10 марта",de:"≈ Mar 2–10",nr:"Главная неделя сезона: Hermès, Chanel, Louis Vuitton",ne:"The key week: Hermès, Chanel, Louis Vuitton"},
-    {m:2,s:25,c:"art",ru:"Art Basel Hong Kong",en:"Art Basel Hong Kong",p:"Hong Kong",dr:"≈ конец марта",de:"≈ late March",nr:"Крупнейшая ярмарка искусства в Азии",ne:"Asia's leading art fair"},
-    {m:2,s:27,c:"sport",ru:"Dubai World Cup",en:"Dubai World Cup",p:"Dubai · Meydan",dr:"≈ 27 марта, последняя суббота",de:"≈ Mar 27, last Saturday",nr:"Самые богатые скачки мира, дресс-код",ne:"The world's richest horse race, dress code"},
-    {m:3,s:13,c:"watch",ru:"Watches and Wonders",en:"Watches and Wonders",p:"Geneva",dr:"≈ середина апреля",de:"≈ mid-April",nr:"Новинки Rolex, Patek Philippe, Cartier",ne:"New Rolex, Patek Philippe, Cartier"},
-    {m:3,s:15,c:"watch",ru:"Неделя дизайна (Salone del Mobile)",en:"Milan Design Week",p:"Milan",dr:"≈ середина апреля",de:"≈ mid-April",nr:"Мебель и интерьер, вечеринки брендов",ne:"Furniture and interiors, brand parties"},
-    {m:4,s:3,c:"film",ru:"Met Gala",en:"Met Gala",p:"New York",dr:"≈ 3 мая, первый понедельник",de:"≈ May 3, first Monday",nr:"Самое закрытое событие моды",ne:"Fashion's most exclusive night"},
-    {m:4,s:8,c:"art",ru:"Венецианская биеннале",en:"Venice Biennale",p:"Venice",dr:"май – ноябрь",de:"May – Nov",nr:"Открытие и вернисажи в мае",ne:"Openings and previews in May"},
-    {m:4,s:12,c:"film",ru:"Каннский кинофестиваль",en:"Cannes Film Festival",p:"Cannes",dr:"≈ 12–23 мая",de:"≈ May 12–23",nr:"Красная дорожка, яхты, гала amfAR",ne:"Red carpet, yachts, amfAR gala"},
-    {m:4,s:28,c:"sport",ru:"Гран-при Монако, Формула-1",en:"Monaco Grand Prix, F1",p:"Monaco",dr:"≈ конец мая – начало июня",de:"≈ late May – early June",nr:"Яхты в порту, самые дорогие билеты сезона",ne:"Yachts in the harbour, the season's top tickets"},
-    {m:5,s:1,c:"season",ru:"Сезон Лазурного берега",en:"Côte d'Azur season",p:"Saint-Tropez · Cannes · Monaco",dr:"июнь – сентябрь",de:"Jun – Sep",nr:"Виллы, яхты, пляжные клубы",ne:"Villas, yachts, beach clubs"},
-    {m:5,s:15,c:"sport",ru:"Royal Ascot",en:"Royal Ascot",p:"Ascot, UK",dr:"≈ 15–19 июня",de:"≈ Jun 15–19",nr:"Скачки, королевская семья, шляпы",ne:"Racing, the Royal Family, hats"},
-    {m:5,s:17,c:"art",ru:"Art Basel",en:"Art Basel",p:"Basel",dr:"≈ 17–20 июня",de:"≈ Jun 17–20",nr:"Главная ярмарка искусства в мире",ne:"The world's premier art fair"},
-    {m:6,s:1,c:"sport",ru:"Уимблдон",en:"Wimbledon",p:"London",dr:"≈ 28 июня – 11 июля",de:"≈ Jun 28 – Jul 11",nr:"Ложи и пакеты гостеприимства",ne:"Boxes and hospitality packages"},
-    {m:6,s:5,c:"fashion",ru:"Неделя Высокой моды",en:"Haute Couture Week",p:"Paris",dr:"≈ 5–9 июля",de:"≈ Jul 5–9",nr:"Осенне-зимние коллекции кутюр",ne:"Autumn-winter couture"},
-    {m:6,s:10,c:"season",ru:"Средиземноморский сезон",en:"Mediterranean season",p:"Mykonos · Ibiza · Marbella",dr:"июль – август",de:"Jul – Aug",nr:"Пик лета, виллы и яхты",ne:"Peak summer, villas and yachts"},
-    {m:7,s:1,c:"season",ru:"Сардиния и Порто-Черво",en:"Sardinia & Porto Cervo",p:"Costa Smeralda",dr:"весь август",de:"all of August",nr:"Самый яхтенный месяц",ne:"The yachting month"},
-    {m:7,s:26,c:"film",ru:"Венецианский кинофестиваль",en:"Venice Film Festival",p:"Venice",dr:"≈ 26 августа – 5 сентября",de:"≈ Aug 26 – Sep 5",nr:"Премьеры и вечеринки на Лидо",ne:"Premieres and parties on the Lido"},
-    {m:8,s:10,c:"fashion",ru:"Неделя моды",en:"Fashion Week",p:"New York · London · Milan",dr:"≈ 10–28 сентября",de:"≈ Sep 10–28",nr:"Весенне-летние коллекции",ne:"Spring-summer collections"},
-    {m:8,s:22,c:"sport",ru:"Monaco Yacht Show",en:"Monaco Yacht Show",p:"Monaco",dr:"≈ 22–25 сентября",de:"≈ Sep 22–25",nr:"Выставка и продажа суперъяхт",ne:"Superyacht show and sales"},
-    {m:9,s:1,c:"fashion",ru:"Неделя моды",en:"Fashion Week",p:"Paris",dr:"≈ 28 сентября – 6 октября",de:"≈ Sep 28 – Oct 6",nr:"Главные показы весна-лето",ne:"The key spring-summer shows"},
-    {m:9,s:15,c:"art",ru:"Frieze London и Art Basel Paris",en:"Frieze London & Art Basel Paris",p:"London · Paris",dr:"≈ середина – конец октября",de:"≈ mid – late October",nr:"Осенние ярмарки искусства",ne:"Autumn art fairs"},
-    {m:10,s:1,c:"season",ru:"Высокий сезон в Дубае",en:"Dubai high season",p:"Dubai",dr:"ноябрь – апрель",de:"Nov – Apr",nr:"Рестораны, яхты, пустыня",ne:"Dining, yachts, the desert"},
-    {m:10,s:26,c:"sport",ru:"Гран-при Абу-Даби, Формула-1",en:"Abu Dhabi Grand Prix, F1",p:"Yas Marina",dr:"≈ конец ноября – начало декабря",de:"≈ late Nov – early Dec",nr:"Финал сезона, яхты в марине",ne:"Season finale, yachts in the marina"},
-    {m:11,s:3,c:"art",ru:"Art Basel Miami Beach",en:"Art Basel Miami Beach",p:"Miami",dr:"≈ 2–6 декабря",de:"≈ Dec 2–6",nr:"Ярмарка и вечеринки недели искусства",ne:"The fair and art week parties"},
-    {m:11,s:20,c:"season",ru:"Новый год",en:"New Year",p:"Courchevel · St. Barths · Dubai",dr:"≈ 20 декабря – 5 января",de:"≈ Dec 20 – Jan 5",nr:"Бронировать с сентября–октября",ne:"Book from September–October"}
+    {m:0,s:1,x:31,c:"season",ru:"Горнолыжный сезон",en:"Ski season",p:"Courchevel · St. Moritz · Gstaad",dr:"декабрь – апрель",de:"Dec – Apr",nr:"Пик на праздники и в феврале",ne:"Peak over the holidays and in February"},
+    {m:0,s:16,x:25,c:"fashion",ru:"Мужская неделя моды",en:"Men's Fashion Week",p:"Milan · Paris",dr:"≈ 16–25 января",de:"≈ Jan 16–25",nr:"Показы мужских коллекций",ne:"Menswear collections"},
+    {m:0,s:25,x:29,c:"fashion",ru:"Неделя Высокой моды (Haute Couture)",en:"Haute Couture Week",p:"Paris",dr:"≈ 25–29 января",de:"≈ Jan 25–29",nr:"Chanel, Dior, Schiaparelli. Места для клиентов домов",ne:"Chanel, Dior, Schiaparelli. Seats for house clients"},
+    {m:1,s:10,x:31,c:"fashion",ru:"Неделя моды",en:"Fashion Week",p:"New York · London · Milan",dr:"≈ 10 февраля – 2 марта",de:"≈ Feb 10 – Mar 2",nr:"Женские коллекции осень-зима",ne:"Women's autumn-winter collections"},
+    {m:1,s:25,x:28,c:"art",ru:"Frieze Los Angeles",en:"Frieze Los Angeles",p:"Los Angeles",dr:"≈ конец февраля",de:"≈ late February",nr:"Ярмарка современного искусства",ne:"Contemporary art fair"},
+    {m:2,s:2,x:10,c:"fashion",ru:"Неделя моды",en:"Fashion Week",p:"Paris",dr:"≈ 2–10 марта",de:"≈ Mar 2–10",nr:"Главная неделя сезона: Hermès, Chanel, Louis Vuitton",ne:"The key week: Hermès, Chanel, Louis Vuitton"},
+    {m:2,s:25,x:31,c:"art",ru:"Art Basel Hong Kong",en:"Art Basel Hong Kong",p:"Hong Kong",dr:"≈ конец марта",de:"≈ late March",nr:"Крупнейшая ярмарка искусства в Азии",ne:"Asia's leading art fair"},
+    {m:2,s:27,x:28,c:"sport",ru:"Dubai World Cup",en:"Dubai World Cup",p:"Dubai · Meydan",dr:"≈ 27 марта, последняя суббота",de:"≈ Mar 27, last Saturday",nr:"Самые богатые скачки мира, дресс-код",ne:"The world's richest horse race, dress code"},
+    {m:3,s:13,x:19,c:"watch",ru:"Watches and Wonders",en:"Watches and Wonders",p:"Geneva",dr:"≈ середина апреля",de:"≈ mid-April",nr:"Новинки Rolex, Patek Philippe, Cartier",ne:"New Rolex, Patek Philippe, Cartier"},
+    {m:3,s:15,x:20,c:"watch",ru:"Неделя дизайна (Salone del Mobile)",en:"Milan Design Week",p:"Milan",dr:"≈ середина апреля",de:"≈ mid-April",nr:"Мебель и интерьер, вечеринки брендов",ne:"Furniture and interiors, brand parties"},
+    {m:4,s:3,x:4,c:"film",ru:"Met Gala",en:"Met Gala",p:"New York",dr:"≈ 3 мая, первый понедельник",de:"≈ May 3, first Monday",nr:"Самое закрытое событие моды",ne:"Fashion's most exclusive night"},
+    {m:4,s:8,x:31,c:"art",ru:"Венецианская биеннале",en:"Venice Biennale",p:"Venice",dr:"май – ноябрь",de:"May – Nov",nr:"Открытие и вернисажи в мае",ne:"Openings and previews in May"},
+    {m:4,s:12,x:23,c:"film",ru:"Каннский кинофестиваль",en:"Cannes Film Festival",p:"Cannes",dr:"≈ 12–23 мая",de:"≈ May 12–23",nr:"Красная дорожка, яхты, гала amfAR",ne:"Red carpet, yachts, amfAR gala"},
+    {m:4,s:28,x:31,c:"sport",ru:"Гран-при Монако, Формула-1",en:"Monaco Grand Prix, F1",p:"Monaco",dr:"≈ конец мая – начало июня",de:"≈ late May – early June",nr:"Яхты в порту, самые дорогие билеты сезона",ne:"Yachts in the harbour, the season's top tickets"},
+    {m:5,s:1,x:31,c:"season",ru:"Сезон Лазурного берега",en:"Côte d'Azur season",p:"Saint-Tropez · Cannes · Monaco",dr:"июнь – сентябрь",de:"Jun – Sep",nr:"Виллы, яхты, пляжные клубы",ne:"Villas, yachts, beach clubs"},
+    {m:5,s:15,x:19,c:"sport",ru:"Royal Ascot",en:"Royal Ascot",p:"Ascot, UK",dr:"≈ 15–19 июня",de:"≈ Jun 15–19",nr:"Скачки, королевская семья, шляпы",ne:"Racing, the Royal Family, hats"},
+    {m:5,s:17,x:20,c:"art",ru:"Art Basel",en:"Art Basel",p:"Basel",dr:"≈ 17–20 июня",de:"≈ Jun 17–20",nr:"Главная ярмарка искусства в мире",ne:"The world's premier art fair"},
+    {m:6,s:1,x:11,c:"sport",ru:"Уимблдон",en:"Wimbledon",p:"London",dr:"≈ 28 июня – 11 июля",de:"≈ Jun 28 – Jul 11",nr:"Ложи и пакеты гостеприимства",ne:"Boxes and hospitality packages"},
+    {m:6,s:5,x:9,c:"fashion",ru:"Неделя Высокой моды",en:"Haute Couture Week",p:"Paris",dr:"≈ 5–9 июля",de:"≈ Jul 5–9",nr:"Осенне-зимние коллекции кутюр",ne:"Autumn-winter couture"},
+    {m:6,s:10,x:31,c:"season",ru:"Средиземноморский сезон",en:"Mediterranean season",p:"Mykonos · Ibiza · Marbella",dr:"июль – август",de:"Jul – Aug",nr:"Пик лета, виллы и яхты",ne:"Peak summer, villas and yachts"},
+    {m:7,s:1,x:31,c:"season",ru:"Сардиния и Порто-Черво",en:"Sardinia & Porto Cervo",p:"Costa Smeralda",dr:"весь август",de:"all of August",nr:"Самый яхтенный месяц",ne:"The yachting month"},
+    {m:7,s:26,x:31,c:"film",ru:"Венецианский кинофестиваль",en:"Venice Film Festival",p:"Venice",dr:"≈ 26 августа – 5 сентября",de:"≈ Aug 26 – Sep 5",nr:"Премьеры и вечеринки на Лидо",ne:"Premieres and parties on the Lido"},
+    {m:8,s:10,x:28,c:"fashion",ru:"Неделя моды",en:"Fashion Week",p:"New York · London · Milan",dr:"≈ 10–28 сентября",de:"≈ Sep 10–28",nr:"Весенне-летние коллекции",ne:"Spring-summer collections"},
+    {m:8,s:22,x:25,c:"sport",ru:"Monaco Yacht Show",en:"Monaco Yacht Show",p:"Monaco",dr:"≈ 22–25 сентября",de:"≈ Sep 22–25",nr:"Выставка и продажа суперъяхт",ne:"Superyacht show and sales"},
+    {m:9,s:1,x:6,c:"fashion",ru:"Неделя моды",en:"Fashion Week",p:"Paris",dr:"≈ 28 сентября – 6 октября",de:"≈ Sep 28 – Oct 6",nr:"Главные показы весна-лето",ne:"The key spring-summer shows"},
+    {m:9,s:15,x:31,c:"art",ru:"Frieze London и Art Basel Paris",en:"Frieze London & Art Basel Paris",p:"London · Paris",dr:"≈ середина – конец октября",de:"≈ mid – late October",nr:"Осенние ярмарки искусства",ne:"Autumn art fairs"},
+    {m:10,s:1,x:31,c:"season",ru:"Высокий сезон в Дубае",en:"Dubai high season",p:"Dubai",dr:"ноябрь – апрель",de:"Nov – Apr",nr:"Рестораны, яхты, пустыня",ne:"Dining, yachts, the desert"},
+    {m:10,s:26,x:31,c:"sport",ru:"Гран-при Абу-Даби, Формула-1",en:"Abu Dhabi Grand Prix, F1",p:"Yas Marina",dr:"≈ конец ноября – начало декабря",de:"≈ late Nov – early Dec",nr:"Финал сезона, яхты в марине",ne:"Season finale, yachts in the marina"},
+    {m:11,s:3,x:6,c:"art",ru:"Art Basel Miami Beach",en:"Art Basel Miami Beach",p:"Miami",dr:"≈ 2–6 декабря",de:"≈ Dec 2–6",nr:"Ярмарка и вечеринки недели искусства",ne:"The fair and art week parties"},
+    {m:11,s:20,x:31,c:"season",ru:"Новый год",en:"New Year",p:"Courchevel · St. Barths · Dubai",dr:"≈ 20 декабря – 5 января",de:"≈ Dec 20 – Jan 5",nr:"Бронировать с сентября–октября",ne:"Book from September–October"}
   ];
 
-  var root=document.documentElement, cur="all", sel=new Date().getMonth(), nowM=sel;
+  var root=document.documentElement, cur="all", sel=new Date().getMonth(), nowM=sel, today=new Date().getDate(), thisY=new Date().getFullYear();
   var IN={ru:["январе","феврале","марте","апреле","мае","июне","июле","августе","сентябре","октябре","ноябре","декабре"],en:["January","February","March","April","May","June","July","August","September","October","November","December"]};
   function lang(){return root.getAttribute("data-lang")==="en"?"en":"ru"}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-  function byMonth(m){return EV.filter(function(e){return e.m===m}).sort(function(a,b){return a.s-b.s})}
+  function byMonth(m){return EV.filter(function(e){return e.m===m&&!(m===nowM&&e.x<today)}).sort(function(a,b){return a.s-b.s})}
+  function yr(m){return m>=nowM?thisY:thisY+1}
 
   function renderPicker(){
     var L=lang(), h="";
@@ -585,7 +586,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
   }
   function renderPanel(){
     var L=lang(), list=byMonth(sel);
-    var h='<div class="mp-head"><h3>'+MONTHS[L][sel]+'</h3><span>'+list.length+' '+(L==="en"?(list.length===1?"event":"events"):"событ"+(list.length===1?"ие":list.length<5?"ия":"ий"))+(sel===nowM?(L==="en"?" · now":" · сейчас"):"")+'</span></div>';
+    var h='<div class="mp-head"><h3>'+MONTHS[L][sel]+' '+yr(sel)+'</h3><span>'+list.length+' '+(L==="en"?(list.length===1?"event":"events"):"событ"+(list.length===1?"ие":list.length<5?"ия":"ий"))+(sel===nowM?(L==="en"?" · now":" · сейчас"):"")+'</span></div>';
     list.forEach(function(e){
       h+='<div class="mp-row"><div class="mp-date">'+esc(L==="en"?e.de:e.dr)+'</div><div class="mp-body"><h4>'+esc(e[L])+'</h4><div class="meta">'+esc(e.p)+' · '+esc(L==="en"?e.ne:e.nr)+'</div></div></div>';
     });
@@ -601,10 +602,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
   }
   function renderCal(){
     var L=lang(), h="";
-    for(var m=0;m<12;m++){
+    for(var k=0;k<12;k++){
+      var m=(nowM+k)%12;
       var list=byMonth(m).filter(function(e){return cur==="all"||e.c===cur});
       if(!list.length) continue;
-      h+='<div class="month"><div class="m-name">'+MONTHS[L][m]+(m===nowM?'<span class="m-now">'+(L==="en"?"Now":"Сейчас")+'</span>':'')+'</div><div class="ev-list">';
+      h+='<div class="month"><div class="m-name">'+MONTHS[L][m]+' '+yr(m)+(m===nowM?'<span class="m-now">'+(L==="en"?"Now":"Сейчас")+'</span>':'')+'</div><div class="ev-list">';
       list.forEach(function(e){
         h+='<div class="ev"><h4>'+esc(e[L])+'</h4><span class="cat">'+esc(CATS[e.c][L])+'</span><div class="meta">'+esc(L==="en"?e.de:e.dr)+' · '+esc(e.p)+' · '+esc(L==="en"?e.ne:e.nr)+'</div></div>';
       });
