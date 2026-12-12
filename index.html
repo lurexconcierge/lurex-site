@@ -131,7 +131,6 @@ section{padding-block:84px}
 .filters button{background:none;border:1px solid var(--line);color:var(--mute);border-radius:2px;padding:9px 14px;font:400 13px/1 var(--f-body);letter-spacing:.06em;cursor:pointer}
 .filters button[aria-pressed="true"]{border-color:var(--gold);color:var(--ink);background:var(--gold)}
 .cal{border-top:1px solid var(--line)}
-.cal-more{margin-top:24px;cursor:pointer}
 .month{display:grid;grid-template-columns:150px 1fr;gap:20px;padding-block:22px;border-bottom:1px solid var(--line)}
 @media (max-width:640px){.month{grid-template-columns:1fr;gap:10px}}
 .m-name{font:500 28px/1 var(--f-display);display:flex;flex-direction:column;gap:8px}
@@ -319,10 +318,9 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
         <a class="btn btn-solid" href="#contact"><span data-l="ru">Забронировать</span><span data-l="en">Book now</span></a>
       </div>
 
-      <div class="sub-h"><span data-l="ru">Ближайшие месяцы</span><span data-l="en">The months ahead</span></div>
+      <div class="sub-h"><span data-l="ru">Весь год списком</span><span data-l="en">The full year</span></div>
       <div class="filters" id="filters" role="group" aria-label="Filter"></div>
       <div class="cal" id="cal"></div>
-      <button type="button" class="btn btn-ghost cal-more" id="cal-more"></button>
     </div>
   </section>
 
@@ -569,7 +567,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
     {m:11,s:20,c:"season",ru:"Новый год",en:"New Year",p:"Courchevel · St. Barths · Dubai",dr:"≈ 20 декабря – 5 января",de:"≈ Dec 20 – Jan 5",nr:"Бронировать с сентября–октября",ne:"Book from September–October"}
   ];
 
-  var root=document.documentElement, cur="all", sel=new Date().getMonth(), nowM=sel, showAll=false;
+  var root=document.documentElement, cur="all", sel=new Date().getMonth(), nowM=sel;
   var IN={ru:["январе","феврале","марте","апреле","мае","июне","июле","августе","сентябре","октябре","ноябре","декабре"],en:["January","February","March","April","May","June","July","August","September","October","November","December"]};
   function lang(){return root.getAttribute("data-lang")==="en"?"en":"ru"}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -603,8 +601,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
   }
   function renderCal(){
     var L=lang(), h="";
-    for(var k=0;k<(showAll?12:3);k++){
-      var m=(nowM+k)%12;
+    for(var m=0;m<12;m++){
       var list=byMonth(m).filter(function(e){return cur==="all"||e.c===cur});
       if(!list.length) continue;
       h+='<div class="month"><div class="m-name">'+MONTHS[L][m]+(m===nowM?'<span class="m-now">'+(L==="en"?"Now":"Сейчас")+'</span>':'')+'</div><div class="ev-list">';
@@ -614,7 +611,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
       h+='</div></div>';
     }
     document.getElementById("cal").innerHTML=h;
-    document.getElementById("cal-more").textContent=showAll?(L==="en"?"Show less":"Свернуть"):(L==="en"?"Show the full year":"Показать весь год");
   }
   function renderNow(){
     var up=[];
@@ -624,7 +620,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-bet
     document.getElementById("now-en").innerHTML="<strong>Right now, in "+IN.en[nowM]+",</strong> clients are booking: "+names("en")+". Want in? Message me.";
   }
   function renderAll(){renderPicker();renderPanel();renderFilters();renderCal();renderNow()}
-  document.getElementById("cal-more").addEventListener("click",function(){showAll=!showAll;renderCal();if(!showAll)document.getElementById("filters").scrollIntoView({block:"start"})});
 
   function setLang(l){
     root.setAttribute("data-lang",l); root.setAttribute("lang",l);
